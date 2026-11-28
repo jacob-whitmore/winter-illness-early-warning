@@ -38,6 +38,13 @@
   .page { max-width: 1100px; margin: 0 auto; padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
   .dash-skeleton:empty { min-height: 1em; }
   .ew-pill.dash-skeleton { color: var(--color-fg-muted); }
+  .ew-area { display: grid; gap: var(--cds-gap-sm); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md) var(--cds-pad-lg); }
+  .ew-area-pick { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm) var(--cds-gap-md); font-weight: var(--cds-font-weight-medium); }
+  .ew-area select { font: inherit; font-weight: 400; padding: 6px 10px; border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); background: var(--color-bg); color: var(--color-fg); min-width: 0; max-width: 100%; }
+  .ew-area select:focus-visible { outline: 2px solid var(--s1); outline-offset: 1px; }
+  .ew tr.sel td { background: color-mix(in srgb, var(--s1) 12%, transparent); font-weight: var(--cds-font-weight-medium); }
+  .ew td.up { color: var(--color-bad); }
+  .ew td.down { color: var(--color-ok); }
   .ew-fresh { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
   .ew-fresh.stale { color: var(--color-warn); }
   .ew-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
@@ -123,6 +130,24 @@
     </div>
   </header>
 
+  <section class="ew-area" id="area-bar">
+    <label class="ew-area-pick" for="area">Area for official figures
+      <select id="area">
+          <option value="England">England</option>
+          <option value="East Midlands">East Midlands</option>
+          <option value="East of England">East of England</option>
+          <option value="London">London</option>
+          <option value="North East">North East</option>
+          <option value="North West">North West</option>
+          <option value="South East">South East</option>
+          <option value="South West">South West</option>
+          <option value="West Midlands">West Midlands</option>
+          <option value="Yorkshire and Humber">Yorkshire and Humber</option>
+      </select>
+    </label>
+    <p class="muted small">Google only publishes weekly UK search data for the whole UK and its four nations, not for cities or counties, so the search signal is UK-wide. UKHSA's official flu figures go down to the nine English regions. Birmingham and Shrewsbury are both in the West Midlands.</p>
+  </section>
+
   <section class="ew-cards" id="signals">
     <div class="ew-card" id="card-resp">
       <div class="ew-card-top">
@@ -152,16 +177,17 @@
     </div>
     <div class="ew-card" id="card-ukhsa">
       <div class="ew-card-top">
-        <h3>Official check (UKHSA, England)</h3>
+        <h3>Official check: <span data-draw="area-name">—</span></h3>
       </div>
       <dl class="ew-stats">
-        <dt>Flu hospital admissions per 100,000, week of <span data-draw="uk-flu-week" data-source="ukhsa_latest" data-field="flu_week" data-row="0">—</span></dt><dd data-draw="uk-adm" data-source="ukhsa_latest" data-field="flu_admissions" data-row="0">—</dd>
-        <dt>Same week last year</dt><dd data-draw="uk-adm-ly" data-source="ukhsa_latest" data-field="flu_admissions_last_year" data-row="0">—</dd>
-        <dt>Flu tests coming back positive</dt><dd><span data-draw="uk-pos" data-source="ukhsa_latest" data-field="flu_positivity" data-row="0">—</span>%</dd>
-        <dt>Norovirus lab reports, week of <span data-draw="uk-noro-week" data-source="ukhsa_latest" data-field="noro_week" data-row="0">—</span></dt><dd data-draw="uk-noro" data-source="ukhsa_latest" data-field="noro_reports" data-row="0">—</dd>
+        <dt>Flu hospital admissions per 100,000, week of <span data-draw="a-week">—</span></dt><dd data-draw="a-adm">—</dd>
+        <dt>Same week last year</dt><dd data-draw="a-adm-ly">—</dd>
+        <dt>Flu tests coming back positive</dt><dd data-draw="a-pos">—</dd>
+        <dt>Same week last year</dt><dd data-draw="a-pos-ly">—</dd>
+        <dt>Norovirus lab reports (England), week of <span data-draw="uk-noro-week" data-source="ukhsa_latest" data-field="noro_week" data-row="0">—</span></dt><dd data-draw="uk-noro" data-source="ukhsa_latest" data-field="noro_reports" data-row="0">—</dd>
         <dt>Five-season average for that week</dt><dd data-draw="uk-noro-avg" data-source="ukhsa_latest" data-field="noro_five_season_avg" data-row="0">—</dd>
       </dl>
-      <p class="ew-do muted">Official figures arrive one to two weeks after the searches, so the searches give an earlier read. The latest norovirus week often rises as late lab reports come in.</p>
+      <p class="ew-do muted">Regional admission figures are only published from summer 2026, so earlier years show as not published. Official figures arrive one to two weeks after the searches, so the searches give an earlier read. The latest norovirus week often rises as late lab reports come in.</p>
     </div>
   </section>
 
@@ -213,13 +239,32 @@
 
   <section class="ew-sec" id="vs-hospital">
     <h2>Do searches match what hospitals see?</h2>
-    <p class="muted small">Top: flu and cold search signal (UK). Bottom: flu hospital admissions per 100,000 people (England, UKHSA). Both peak in the same weeks each winter, and the searches are available sooner.</p>
+    <p class="muted small">Top: flu and cold search signal (UK). Bottom: share of flu tests coming back positive in <b data-draw="area-name">—</b> (UKHSA), with England as a dotted line. Both peak in the same weeks each winter, and the searches are available sooner.</p>
     <div class="ew-chart tall dash-skeleton" data-draw="chart-hosp" data-source="weekly ukhsa_flu"></div>
+  </section>
+
+  <section class="ew-sec" id="regions">
+    <h2>Where flu is rising fastest</h2>
+    <p class="muted small">Latest week of official flu figures for each English region, highest positivity first. The selected area is highlighted.</p>
+    <div class="ew-tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Area</th>
+            <th class="num">Tests positive</th>
+            <th class="num">Two weeks earlier</th>
+            <th class="num">Change</th>
+            <th class="num">Admissions per 100k</th>
+          </tr>
+        </thead>
+        <tbody data-draw="region-body"></tbody>
+      </table>
+    </div>
   </section>
 
   <section class="ew-sec" id="track-record">
     <h2>How much warning past winters gave</h2>
-    <p class="muted small">First week each winter (November to March) that the flu and cold signal reached amber and red, against the week flu hospital admissions peaked. Data starts in late November 2021, so the table starts with winter 2022/23.</p>
+    <p class="muted small">First week each winter (November to March) that the flu and cold signal reached amber and red, against the week flu hospital admissions peaked in England. Data starts in late November 2021, so the table starts with winter 2022/23.</p>
     <div class="ew-tablewrap">
       <table data-source="seasons" data-row-key="winter">
         <thead>
@@ -287,6 +332,7 @@
 <script>
   (function () {
     const SRC = {}, CALCS = {}, DRAWS = {}, ONDATA = [];
+    window.__ewDraws = DRAWS;
     let state = 'loading';
     window.dash = {
       colors: ['var(--s1)', 'var(--s2)'],
@@ -309,6 +355,7 @@
           d3.json('data/updated.json').catch(() => null)
         ]);
         SRC.searches = searches; SRC.ukhsa_flu = flu; SRC.ukhsa_noro = noro;
+        SRC.ukhsa_regions = await d3.csv('data/ukhsa_flu_regions_weekly.csv').catch(() => []);
         for (const id of ['weekly', 'status', 'seasons', 'ukhsa_latest']) {
           SRC[id] = CALCS[id].fn(...CALCS[id].inputs.map((i) => SRC[i]));
         }
@@ -721,6 +768,132 @@
     document.querySelectorAll('#calc-form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
   })();
 
+
+  (function () {
+    const REGIONS = ['East Midlands', 'East of England', 'London', 'North East', 'North West', 'South East', 'South West', 'West Midlands', 'Yorkshire and Humber'];
+    const slug = (a) => a.toLowerCase().replace(/[^a-z]+/g, '-');
+    const fromHash = () => [...REGIONS, 'England'].find((a) => '#' + slug(a) === location.hash);
+    let saved = null; try { saved = localStorage.getItem('ew-area'); } catch (e) {}
+    window.EW_AREA = fromHash() || ([...REGIONS, 'England'].includes(saved) ? saved : 'West Midlands');
+    const sel = document.getElementById('area');
+    const redraw = () => Object.keys(window.__ewDraws || {}).forEach((n) => dash.draw(n));
+    if (sel) {
+      sel.value = window.EW_AREA;
+      sel.addEventListener('change', () => {
+        window.EW_AREA = sel.value;
+        try { localStorage.setItem('ew-area', sel.value); } catch (e) {}
+        history.replaceState(null, '', '#' + slug(sel.value));
+        redraw();
+      });
+    }
+    const num = (v) => (v === '' || v == null || isNaN(+v) ? null : +v);
+    // Weekly rows {week, adm, pos} for an area
+    window.EW_SERIES = function (area) {
+      if (area === 'England') {
+        const f = dash.data('ukhsa_flu');
+        return f.status === 'ok' ? f.data.map((r) => ({ week: r.week_starting, adm: num(r.flu_admissions_per_100k), pos: num(r.flu_test_positivity_pct) })) : [];
+      }
+      const g = dash.data('ukhsa_regions');
+      return g.status === 'ok' ? g.data.filter((r) => r.region === area).map((r) => ({ week: r.week_starting, adm: num(r.flu_admissions_per_100k), pos: num(r.flu_test_positivity_pct) })) : [];
+    };
+    const parse = d3.utcParse('%Y-%m-%d');
+    const fmtShort = d3.utcFormat('%-d %b');
+    const fmtDate = d3.utcFormat('%-d %b %Y');
+    const two = (v) => (v == null ? 'Not published' : d3.format('.2f')(v));
+    const pct = (v) => (v == null ? 'Not published' : d3.format('.1f')(v) + '%');
+    function latest(area) {
+      const s = window.EW_SERIES(area);
+      if (!s.length) return null;
+      const last = s[s.length - 1];
+      const target = Date.parse(last.week) - 52 * 6048e5;
+      const ly = s.find((r) => Math.abs(Date.parse(r.week) - target) < 3 * 864e5) || null;
+      const prev2 = s.find((r) => Math.abs(Date.parse(r.week) - (Date.parse(last.week) - 2 * 6048e5)) < 3 * 864e5) || null;
+      return { last, ly, two: prev2 };
+    }
+    dash.draw('area-name', (el) => { el.textContent = window.EW_AREA; });
+    const cell = (f) => (el) => { const l = latest(window.EW_AREA); el.textContent = l ? f(l) : '—'; };
+    dash.draw('a-week', cell((l) => fmtShort(parse(l.last.week))));
+    dash.draw('a-adm', cell((l) => two(l.last.adm)));
+    dash.draw('a-adm-ly', cell((l) => two(l.ly && l.ly.adm)));
+    dash.draw('a-pos', cell((l) => pct(l.last.pos)));
+    dash.draw('a-pos-ly', cell((l) => pct(l.ly && l.ly.pos)));
+
+    dash.draw('region-body', (el) => {
+      el.replaceChildren();
+      const rows = ['England', ...REGIONS].map((a) => ({ a, l: latest(a) })).filter((r) => r.l);
+      if (!rows.length) return;
+      rows.sort((x, y) => (y.l.last.pos ?? -1) - (x.l.last.pos ?? -1));
+      rows.forEach(({ a, l }) => {
+        const tr = document.createElement('tr');
+        if (a === window.EW_AREA) tr.className = 'sel';
+        const ch = l.two && l.two.pos != null && l.last.pos != null ? l.last.pos - l.two.pos : null;
+        const cells = [
+          [a + (a === 'England' ? ' (all)' : ''), ''],
+          [pct(l.last.pos), 'num'],
+          [pct(l.two && l.two.pos), 'num'],
+          [ch == null ? '—' : (ch >= 0 ? '+' : '−') + d3.format('.1f')(Math.abs(ch)) + ' pts', 'num ' + (ch > 0.5 ? 'up' : ch < -0.5 ? 'down' : '')],
+          [two(l.last.adm), 'num']
+        ];
+        cells.forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c.trim(); tr.append(td); });
+        tr.style.cursor = 'pointer';
+        tr.addEventListener('click', () => { if (sel) { sel.value = a; sel.dispatchEvent(new Event('change')); } });
+        el.append(tr);
+      });
+    });
+
+    // Searches vs selected area's flu test positivity
+    dash.draw('chart-hosp', (el) => {
+      const s = dash.data('weekly');
+      if (s.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      const area = window.EW_AREA;
+      const B = window.EW_SERIES(area).filter((r) => r.pos != null).map((r) => ({ d: parse(r.week), v: r.pos }));
+      const E = area === 'England' ? [] : window.EW_SERIES('England').filter((r) => r.pos != null).map((r) => ({ d: parse(r.week), v: r.pos }));
+      if (s.status !== 'ok' || !B.length) { const p = document.createElement('p'); p.className = 'ew-fail'; p.textContent = 'This chart could not load its data.'; el.append(p); return; }
+      const A = s.data.map((r) => ({ d: parse(r.week), v: +r.resp }));
+      const W = Math.max(280, el.clientWidth), H = 360, m = { t: 10, r: 14, b: 28, l: 40 }, gap = 30;
+      const ph = (H - m.t - m.b - gap) / 2;
+      const x = d3.scaleUtc().domain(d3.extent(A, (p) => p.d)).range([m.l, W - m.r]);
+      const Bv = B.filter((p) => p.d >= x.domain()[0]), Ev = E.filter((p) => p.d >= x.domain()[0]);
+      const y1 = d3.scaleLinear().domain([0, d3.max(A, (p) => p.v)]).nice().range([m.t + ph, m.t]);
+      const y2 = d3.scaleLinear().domain([0, d3.max([...Bv, ...Ev], (p) => p.v)]).nice().range([H - m.b, H - m.b - ph]);
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', 'Flu and cold search signal above flu test positivity in ' + area + ', weekly over five years');
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y1).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((d) => d + '×')).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y2).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((d) => d + '%')).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W > 760 ? d3.utcMonth.every(6) : d3.utcYear.every(1)).tickFormat(W > 760 ? d3.utcFormat('%b %Y') : d3.utcFormat('%Y')).tickSize(4));
+      svg.append('text').attr('class', 'lbl').attr('x', m.l + 6).attr('y', m.t + 12).text('Search signal (UK)');
+      svg.append('text').attr('class', 'lbl').attr('x', m.l + 6).attr('y', H - m.b - ph + 12).text('Flu tests positive, ' + area);
+      svg.append('path').datum(A).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.75).attr('d', d3.line().x((p) => x(p.d)).y((p) => y1(p.v)));
+      if (Ev.length) svg.append('path').datum(Ev).attr('fill', 'none').style('stroke', 'var(--cds-chart-reference)').attr('stroke-width', 1.25).attr('stroke-dasharray', '3 3').attr('d', d3.line().x((p) => x(p.d)).y((p) => y2(p.v)));
+      svg.append('path').datum(Bv).style('fill', dash.colors[1]).attr('opacity', 0.2).attr('d', d3.area().x((p) => x(p.d)).y0(y2(0)).y1((p) => y2(p.v)));
+      svg.append('path').datum(Bv).attr('fill', 'none').style('stroke', dash.colors[1]).attr('stroke-width', 1.5).attr('d', d3.line().x((p) => x(p.d)).y((p) => y2(p.v)));
+      const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('opacity', 0);
+      const tip = document.createElement('div'); tip.className = 'ew-tip'; tip.hidden = true; el.append(tip);
+      const bis = d3.bisector((p) => p.d).center;
+      const move = (ev) => {
+        const [px] = d3.pointer(ev, svg.node());
+        const d = x.invert(px);
+        const a = A[bis(A, d)], b = Bv[bis(Bv, d)], e = Ev.length ? Ev[bis(Ev, d)] : null;
+        guide.attr('x1', x(a.d)).attr('x2', x(a.d)).attr('opacity', 1);
+        tip.replaceChildren();
+        const h = document.createElement('b'); h.textContent = 'Week of ' + fmtDate(a.d);
+        const r1 = document.createElement('div'); r1.textContent = 'Search signal: ' + d3.format('.1f')(a.v) + '×';
+        const r2 = document.createElement('div'); r2.textContent = area + ': ' + d3.format('.1f')(b.v) + '% positive';
+        tip.append(h, r1, r2);
+        if (e) { const r3 = document.createElement('div'); r3.textContent = 'England: ' + d3.format('.1f')(e.v) + '% positive'; tip.append(r3); }
+        tip.hidden = false;
+        const tw = tip.offsetWidth;
+        let left = x(a.d) + 12; if (left + tw > W) left = x(a.d) - tw - 12;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = (m.t + ph - 20) + 'px';
+      };
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+        .attr('fill', 'transparent').style('cursor', 'crosshair')
+        .on('pointermove', move).on('pointerdown', move)
+        .on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    });
+  })();
   window.__ewLoad();
 </script>
 </body>

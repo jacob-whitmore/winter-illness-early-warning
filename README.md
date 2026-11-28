@@ -23,6 +23,8 @@ Each search term is divided by its usual summer level (the June to August median
 - **Flu and colds**: flu, flu symptoms, cold symptoms, sore throat, cough. Amber at 2.5×, red at 3.5×.
 - **Stomach bug**: norovirus, sickness bug. Amber at 2.0×, red at 3.0×.
 
+Official flu figures can be viewed for England or any of the nine UKHSA regions (picked at the top of the page). Google does not publish weekly UK search data below nation level, so the search signal is UK-wide.
+
 The triggers are set in `index.html` (`window.EW`) and are meant for November to March. They are a starting point to agree with the infection prevention and control team.
 
 No patient or trust data is used.

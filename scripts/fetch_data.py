@@ -127,6 +127,31 @@ def fetch_ukhsa():
     return weeks[-1]
 
 
+REGIONS = ["East Midlands", "East of England", "London", "North East", "North West",
+           "South East", "South West", "West Midlands", "Yorkshire and Humber"]
+
+
+def fetch_ukhsa_regions():
+    start = (dt.date.today() - dt.timedelta(weeks=262)).isoformat()
+    rows = []
+    for region in REGIONS:
+        base = ("respiratory/topics/Influenza/geography_types/UKHSA%20Region/geographies/"
+                + requests.utils.quote(region) + "/metrics/")
+        pos = {r["date"]: r["metric_value"] for r in ukhsa_series(base + "influenza_testing_positivityByWeek")
+               if r.get("age") == "all" and r["date"] >= start}
+        adm = {r["date"]: r["metric_value"] for r in ukhsa_series(base + "influenza_healthcare_hospitalAdmissionRateByWeek")
+               if r.get("age") == "all" and r["date"] >= start}
+        if len(pos) < 20:
+            raise RuntimeError(f"UKHSA region {region}: only {len(pos)} weeks of positivity")
+        for w in sorted(pos):
+            rows.append({"week_starting": w, "region": region,
+                         "flu_admissions_per_100k": adm.get(w, ""), "flu_test_positivity_pct": pos[w]})
+        time.sleep(1)
+    write_csv("ukhsa_flu_regions_weekly.csv",
+              ["week_starting", "region", "flu_admissions_per_100k", "flu_test_positivity_pct"], rows)
+    return max(r["week_starting"] for r in rows)
+
+
 def write_csv(name, fields, rows):
     if len(rows) < 20:
         raise RuntimeError(f"{name}: only {len(rows)} rows returned, keeping the previous file")
@@ -139,7 +164,7 @@ def write_csv(name, fields, rows):
 def main():
     status = json.loads(STATUS_FILE.read_text()) if STATUS_FILE.exists() else {}
     ok = 0
-    for key, fn in (("google_trends", fetch_trends), ("ukhsa", fetch_ukhsa)):
+    for key, fn in (("google_trends", fetch_trends), ("ukhsa", fetch_ukhsa), ("ukhsa_regions", fetch_ukhsa_regions)):
         entry = status.get(key, {})
         entry["last_attempt"] = now()
         try:
