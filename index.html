@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Winter Illness Early Warning</title>
+<meta name="description" content="UK Google searches and UKHSA figures giving early warning of flu, cold and norovirus season, to plan enhanced cleaning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400&display=swap">
+<style>
+  /* Layout: single column of status cards, charts and a calculator, max 1100px */
+  :root {
+    --color-bg: #f7f9fb; --color-panel: #ffffff; --color-fg: #14212b; --color-fg-muted: #586874;
+    --color-border-line: #dbe3e9; --color-ok: #1f7a4d; --color-warn: #b56a00; --color-bad: #c0352b;
+    --s1: #0b6fa4; --s2: #7a5cc2;
+    --cds-chart-muted: #b5c1ca; --cds-chart-grid: #e6ecf0; --cds-chart-axis: #b5c1ca; --cds-chart-reference: #8797a3;
+    --cds-text-secondary: #586874; --cds-surface-popover: #ffffff; --cds-border: #dbe3e9; --cds-shadow-popover: 0 6px 20px rgba(20,33,43,.12);
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+    --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --cds-font-size-caption: 0.8125rem; --cds-font-size-body: 0.9375rem; --cds-font-size-heading: 1.2rem; --cds-font-size-title: 2rem;
+    --cds-font-weight-medium: 600;
+    --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 32px;
+    --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 18px; --cds-radius: 10px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --color-bg: #0f171d; --color-panel: #16222a; --color-fg: #e4ecf1; --color-fg-muted: #9aabb7;
+      --color-border-line: #26363f; --color-ok: #4cc38a; --color-warn: #f0a83a; --color-bad: #f0706a;
+      --s1: #4fb3e8; --s2: #b39cf0;
+      --cds-chart-muted: #4a5d69; --cds-chart-grid: #1f2d35; --cds-chart-axis: #3a4c57; --cds-chart-reference: #7d909c;
+      --cds-text-secondary: #9aabb7; --cds-surface-popover: #1c2a33; --cds-border: #2c3e48; --cds-shadow-popover: 0 6px 20px rgba(0,0,0,.4);
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-sans); font-size: 15px; }
+  .page { max-width: 1100px; margin: 0 auto; padding-block: 32px 48px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  .dash-skeleton:empty { min-height: 1em; }
+  .ew-pill.dash-skeleton { color: var(--color-fg-muted); }
+  .ew-fresh { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ew-fresh.stale { color: var(--color-warn); }
+  .ew-foot { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+  .ew a { color: var(--s1); }
+
+  .ew { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-sans); color: var(--color-fg); }
+  .ew h1 { font-family: var(--font-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; text-wrap: balance; }
+  .ew h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0; text-wrap: balance; }
+  .ew h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0; }
+  .ew p { margin: 0; line-height: 1.5; max-width: 72ch; }
+  .ew .muted { color: var(--color-fg-muted); }
+  .ew .small { font-size: var(--cds-font-size-caption); }
+  .ew-head { display: grid; gap: var(--cds-gap-sm); }
+  .ew-take { font-size: var(--cds-font-size-body); display: grid; gap: var(--cds-gap-xs); }
+  .ew-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--cds-gap-lg); }
+  .ew-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+  .ew-card-top { display: flex; justify-content: space-between; align-items: center; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+  .ew-big { font-family: var(--font-serif); font-weight: 400; font-size: 2.6rem; line-height: 1; font-variant-numeric: tabular-nums; }
+  .ew-big small { font-size: 1.1rem; color: var(--color-fg-muted); margin-left: 4px; }
+  .ew-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); border: 1px solid currentColor; }
+  .ew-pill::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+  .ew-pill.green { color: var(--color-ok); }
+  .ew-pill.amber { color: var(--color-warn); }
+  .ew-pill.red { color: var(--color-bad); }
+  .ew-stats { display: grid; grid-template-columns: 1fr auto; gap: 4px var(--cds-gap-md); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ew-stats dt { color: var(--color-fg-muted); }
+  .ew-stats dd { margin: 0; text-align: right; }
+  .ew-do { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-sm); font-size: var(--cds-font-size-caption); line-height: 1.5; }
+  .ew-sec { display: grid; gap: var(--cds-gap-md); }
+  .ew-chart { position: relative; min-height: 300px; width: 100%; }
+  .ew-chart.tall { min-height: 360px; }
+  .ew-chart svg { display: block; overflow: visible; }
+  .ew-chart .tick text, .ew-chart .lbl { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); font-family: var(--font-sans); }
+  .ew-chart .domain { stroke: var(--cds-chart-axis); }
+  .ew-chart .tick line { stroke: var(--cds-chart-grid); }
+  .ew-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 8px 10px; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 5; display: grid; gap: 2px; }
+  .ew-tip b { font-weight: var(--cds-font-weight-medium); }
+  .ew-tip .sw { display: inline-block; width: 10px; height: 3px; margin-right: 6px; vertical-align: middle; }
+  .ew-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-xs) var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); min-height: 1.2em; }
+  .ew-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .ew-legend i { display: inline-block; width: 16px; height: 3px; border-radius: 2px; }
+  .ew-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--cds-gap-xl); }
+  .ew-two > * { min-width: 0; }
+  .ew-tablewrap { overflow-x: auto; }
+  .ew table { border-collapse: collapse; width: 100%; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .ew th, .ew td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--color-border-line); white-space: nowrap; }
+  .ew th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .ew td.num, .ew th.num { text-align: right; }
+  .ew-levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--cds-gap-md); }
+  .ew-level { border-radius: var(--cds-radius); border: 1px solid var(--color-border-line); padding: var(--cds-pad-md); display: grid; gap: var(--cds-gap-xs); align-content: start; font-size: var(--cds-font-size-caption); line-height: 1.5; }
+  .ew-level ul { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; }
+  .ew-calc { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-xl); }
+  .ew-calc > * { min-width: 0; }
+  .ew-form { display: grid; gap: var(--cds-gap-sm); }
+  .ew-field { display: grid; grid-template-columns: 1fr 120px; gap: var(--cds-gap-sm); align-items: center; font-size: var(--cds-font-size-caption); }
+  .ew-field input { width: 100%; box-sizing: border-box; padding: 6px 8px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); background: var(--color-bg); color: var(--color-fg); font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+  .ew-field input:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 1px; }
+  .ew-result { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; }
+  .ew-result .ew-stats { font-size: var(--cds-font-size-body); }
+  .ew-result .total { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-pad-sm); font-weight: var(--cds-font-weight-medium); }
+  .ew details { font-size: var(--cds-font-size-caption); line-height: 1.55; }
+  .ew details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); font-size: var(--cds-font-size-body); }
+  .ew details ul { padding-left: 1.1em; display: grid; gap: 6px; max-width: 80ch; }
+  .ew-fail { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+  @media (max-width: 480px) { .ew-field { grid-template-columns: 1fr 96px; } .ew-big { font-size: 2.1rem; } }
+</style>
+</head>
+<body>
+<main class="page">
+<div class="ew">
+  <header class="ew-head" id="top">
+    <h1>Winter illness early warning</h1>
+    <p class="ew-fresh" id="freshness">Loading the latest data…</p>
+    <p class="muted">Uses UK Google searches for flu, colds and stomach bugs to spot when illness is rising, so enhanced cleaning can be booked and started before wards have to close bays. Latest week: <span data-draw="latest-week" data-source="status" data-field="week" data-row="0">—</span>.</p>
+    <div class="ew-take" id="takeaway">
+      <p data-show="resp-green" hidden>Flu and cold searches are <b>normal</b> at <b data-draw="resp-val" data-source="status" data-field="resp" data-row="0">—</b> times their summer level. No extra cleaning is needed yet.</p>
+      <p data-show="resp-amber" hidden>Flu and cold searches are at <b>amber</b>: <b data-draw="resp-val" data-source="status" data-field="resp" data-row="0">—</b> times their summer level. In past winters amber came before hospital flu admissions peaked (see the track record below), so now is the time to book extra cleaning.</p>
+      <p data-show="resp-red" hidden>Flu and cold searches are at <b>red</b>: <b data-draw="resp-val" data-source="status" data-field="resp" data-row="0">—</b> times their summer level. Illness is surging and enhanced cleaning should be running on every ward.</p>
+      <p data-show="stom-green" hidden>Stomach bug (norovirus) searches are <b>normal</b> at <b data-draw="stom-val" data-source="status" data-field="stomach" data-row="0">—</b> times their summer level.</p>
+      <p data-show="stom-amber" hidden>Stomach bug (norovirus) searches are at <b>amber</b>: <b data-draw="stom-val" data-source="status" data-field="stomach" data-row="0">—</b> times their summer level. Watch for vomiting and diarrhoea on admission wards.</p>
+      <p data-show="stom-red" hidden>Stomach bug (norovirus) searches are at <b>red</b>: <b data-draw="stom-val" data-source="status" data-field="stomach" data-row="0">—</b> times their summer level. Norovirus is widespread in the community.</p>
+      <p data-show="offseason" class="muted small" hidden>It is outside the November to March season. Rises in September and October are mostly back-to-school colds and flu-jab searches, so treat amber with caution until November.</p>
+    </div>
+  </header>
+
+  <section class="ew-cards" id="signals">
+    <div class="ew-card" id="card-resp">
+      <div class="ew-card-top">
+        <h3>Flu and colds</h3>
+        <span class="ew-pill dash-skeleton" data-draw="resp-pill"></span>
+      </div>
+      <div class="ew-big"><span data-draw="resp-val" data-source="status" data-field="resp" data-row="0">—</span><small>× summer level</small></div>
+      <dl class="ew-stats">
+        <dt>Two weeks earlier</dt><dd><span data-draw="resp-2wk" data-source="status" data-field="resp_2wk_ago" data-row="0">—</span>×</dd>
+        <dt>Same week last year</dt><dd><span data-draw="resp-ly" data-source="status" data-field="resp_last_year" data-row="0">—</span>×</dd>
+        <dt>Amber / red trigger</dt><dd><span data-draw="const" data-k="RESP_AMBER">—</span>× / <span data-draw="const" data-k="RESP_RED">—</span>×</dd>
+      </dl>
+      <p class="ew-do muted">Searches for flu, flu symptoms, cold symptoms, sore throat and cough, averaged.</p>
+    </div>
+    <div class="ew-card" id="card-stom">
+      <div class="ew-card-top">
+        <h3>Stomach bug (norovirus)</h3>
+        <span class="ew-pill dash-skeleton" data-draw="stom-pill"></span>
+      </div>
+      <div class="ew-big"><span data-draw="stom-val" data-source="status" data-field="stomach" data-row="0">—</span><small>× summer level</small></div>
+      <dl class="ew-stats">
+        <dt>Two weeks earlier</dt><dd><span data-draw="stom-2wk" data-source="status" data-field="stomach_2wk_ago" data-row="0">—</span>×</dd>
+        <dt>Same week last year</dt><dd><span data-draw="stom-ly" data-source="status" data-field="stomach_last_year" data-row="0">—</span>×</dd>
+        <dt>Amber / red trigger</dt><dd><span data-draw="const" data-k="STOM_AMBER">—</span>× / <span data-draw="const" data-k="STOM_RED">—</span>×</dd>
+      </dl>
+      <p class="ew-do muted">Searches for norovirus and sickness bug, averaged. Norovirus is the main cause of bay closures.</p>
+    </div>
+    <div class="ew-card" id="card-ukhsa">
+      <div class="ew-card-top">
+        <h3>Official check (UKHSA, England)</h3>
+      </div>
+      <dl class="ew-stats">
+        <dt>Flu hospital admissions per 100,000, week of <span data-draw="uk-flu-week" data-source="ukhsa_latest" data-field="flu_week" data-row="0">—</span></dt><dd data-draw="uk-adm" data-source="ukhsa_latest" data-field="flu_admissions" data-row="0">—</dd>
+        <dt>Same week last year</dt><dd data-draw="uk-adm-ly" data-source="ukhsa_latest" data-field="flu_admissions_last_year" data-row="0">—</dd>
+        <dt>Flu tests coming back positive</dt><dd><span data-draw="uk-pos" data-source="ukhsa_latest" data-field="flu_positivity" data-row="0">—</span>%</dd>
+        <dt>Norovirus lab reports, week of <span data-draw="uk-noro-week" data-source="ukhsa_latest" data-field="noro_week" data-row="0">—</span></dt><dd data-draw="uk-noro" data-source="ukhsa_latest" data-field="noro_reports" data-row="0">—</dd>
+        <dt>Five-season average for that week</dt><dd data-draw="uk-noro-avg" data-source="ukhsa_latest" data-field="noro_five_season_avg" data-row="0">—</dd>
+      </dl>
+      <p class="ew-do muted">Official figures arrive one to two weeks after the searches, so the searches give an earlier read. The latest norovirus week often rises as late lab reports come in.</p>
+    </div>
+  </section>
+
+  <section class="ew-sec" id="actions">
+    <h2>What each level means for cleaning</h2>
+    <p class="muted small">Suggested triggers to agree with your infection prevention and control team.</p>
+    <div class="ew-levels">
+      <div class="ew-level">
+        <span class="ew-pill green">Green: normal</span>
+        <ul>
+          <li>Routine cleaning schedule.</li>
+          <li>Check this page once a week from October.</li>
+        </ul>
+      </div>
+      <div class="ew-level">
+        <span class="ew-pill amber">Amber: get ready</span>
+        <ul>
+          <li>Book extra cleaning hours and agency cover now, at planned rates.</li>
+          <li>Check stocks of chlorine-based cleaning products and PPE.</li>
+          <li>Step up touch-point cleaning in admission and assessment areas.</li>
+          <li>Brief ward managers on isolating symptomatic patients early.</li>
+        </ul>
+      </div>
+      <div class="ew-level">
+        <span class="ew-pill red">Red: act now</span>
+        <ul>
+          <li>Enhanced cleaning on all wards, with touch points cleaned more often.</li>
+          <li>Rapid-response deep-clean team on standby.</li>
+          <li>Keep bay moves to a minimum.</li>
+          <li>Daily review with infection prevention and control.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ew-sec" id="season-resp">
+    <h2>Flu and colds: this winter against past winters</h2>
+    <p class="muted small">Times the usual summer level, by week from 1 September. Dashed lines are the amber and red triggers.</p>
+    <div class="ew-legend" data-draw="legend-resp" data-source="weekly"></div>
+    <div class="ew-chart dash-skeleton" data-draw="chart-resp" data-source="weekly"></div>
+  </section>
+
+  <section class="ew-sec" id="season-stom">
+    <h2>Stomach bug: this winter against past winters</h2>
+    <p class="muted small">Times the usual summer level, by week from 1 September. Single-week spikes are often news stories rather than outbreaks.</p>
+    <div class="ew-legend" data-draw="legend-stom" data-source="weekly"></div>
+    <div class="ew-chart dash-skeleton" data-draw="chart-stom" data-source="weekly"></div>
+  </section>
+
+  <section class="ew-sec" id="vs-hospital">
+    <h2>Do searches match what hospitals see?</h2>
+    <p class="muted small">Top: flu and cold search signal (UK). Bottom: flu hospital admissions per 100,000 people (England, UKHSA). Both peak in the same weeks each winter, and the searches are available sooner.</p>
+    <div class="ew-chart tall dash-skeleton" data-draw="chart-hosp" data-source="weekly ukhsa_flu"></div>
+  </section>
+
+  <section class="ew-sec" id="track-record">
+    <h2>How much warning past winters gave</h2>
+    <p class="muted small">First week each winter (November to March) that the flu and cold signal reached amber and red, against the week flu hospital admissions peaked. Data starts in late November 2021, so the table starts with winter 2022/23.</p>
+    <div class="ew-tablewrap">
+      <table data-source="seasons" data-row-key="winter">
+        <thead>
+          <tr>
+            <th data-field="winter">Winter</th>
+            <th data-field="resp_amber">Flu and colds amber</th>
+            <th data-field="resp_red">Flu and colds red</th>
+            <th data-field="admissions_peak_week">Hospital flu peak</th>
+            <th class="num" data-field="admissions_peak">Peak admissions per 100k</th>
+            <th class="num" data-field="weeks_warning">Weeks from amber to peak</th>
+            <th data-field="stomach_amber">Stomach bug amber</th>
+          </tr>
+        </thead>
+        <tbody data-draw="seasons-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ew-sec" id="savings">
+    <h2>What earlier cleaning could save</h2>
+    <p>A closed bay costs money three ways: lost bed days, cancelled planned operations and the income they bring, and cleaning bought at short notice at overtime or agency rates. Acting at amber lets the trust book cleaning at planned rates and catch outbreaks earlier, so fewer bays close and those that do reopen sooner.</p>
+    <p class="muted small">The figures below are example assumptions, not trust data. Change them to your own numbers and the totals update.</p>
+    <div class="ew-calc">
+      <form class="ew-form" id="calc-form">
+        <label class="ew-field" for="c-closures">Bay closures in a typical winter<input id="c-closures" type="number" min="0" step="1" value="12"></label>
+        <label class="ew-field" for="c-days">Average days each bay stays closed<input id="c-days" type="number" min="0" step="0.5" value="4"></label>
+        <label class="ew-field" for="c-beds">Beds per bay<input id="c-beds" type="number" min="0" step="1" value="6"></label>
+        <label class="ew-field" for="c-bedday">Cost of a lost bed day (£)<input id="c-bedday" type="number" min="0" step="10" value="350"></label>
+        <label class="ew-field" for="c-avoid">Closures avoided by acting early (%)<input id="c-avoid" type="number" min="0" max="100" step="5" value="25"></label>
+        <label class="ew-field" for="c-reactive">Short-notice deep clean per closure (£)<input id="c-reactive" type="number" min="0" step="100" value="1500"></label>
+        <label class="ew-field" for="c-weeks">Weeks of planned enhanced cleaning<input id="c-weeks" type="number" min="0" step="1" value="8"></label>
+        <label class="ew-field" for="c-weekcost">Planned enhanced cleaning per week (£)<input id="c-weekcost" type="number" min="0" step="100" value="1500"></label>
+      </form>
+      <div class="ew-result" id="calc-result">
+        <h3>Estimated effect over one winter</h3>
+        <dl class="ew-stats">
+          <dt>Closures avoided</dt><dd data-draw="calc" data-k="avoided">—</dd>
+          <dt>Bed days kept open</dt><dd data-draw="calc" data-k="beddays">—</dd>
+          <dt>Value of bed days kept open</dt><dd data-draw="calc" data-k="bedvalue">—</dd>
+          <dt>Short-notice cleaning avoided</dt><dd data-draw="calc" data-k="reactive">—</dd>
+          <dt>Cost of planned enhanced cleaning</dt><dd data-draw="calc" data-k="planned">—</dd>
+          <dt class="total">Net saving</dt><dd class="total" data-draw="calc" data-k="net">—</dd>
+        </dl>
+        <p class="muted small">Planned cleaning pays for itself once about <b data-draw="calc" data-k="breakeven">—</b> closures are avoided. This leaves out cancelled operations and staff sickness, so the real saving is likely higher.</p>
+      </div>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How this works, and what to bear in mind</summary>
+    <ul>
+      <li><b>Google Trends.</b> Weekly UK search interest for seven terms over five years. Google scores each term from 0 to 100 against its own busiest week, from a sample of searches. We divide each term by its usual summer level (the June to August median), so 3× means three times the normal summer amount, then average the terms in each group.</li>
+      <li><b>Triggers.</b> Amber and red levels were set by looking at the last four winters, so amber came before the hospital flu peak each time the season was significant. They are a starting point to review with infection prevention and control.</li>
+      <li><b>Known noise.</b> Flu searches rise every October with the flu-jab campaign, colds rise in September when schools return, and news stories cause one-week spikes in norovirus searches. The triggers are meant for November to March.</li>
+      <li><b>UKHSA figures</b> are for England from the UKHSA data dashboard: flu hospital admissions per 100,000 people, flu test positivity, and norovirus laboratory reports with their five-season average (available from July 2025). They confirm the search signal but arrive later.</li>
+      <li><b>Local picture.</b> These are national figures. Adding the trust's own bay closure log or infection control reports would show how closely the trust follows the national pattern.</li>
+      <li><b>No patient data</b> is used anywhere on this page.</li>
+      <li><b>Updating.</b> The page refreshes itself twice a week (Monday and Friday mornings). If Google blocks the automatic download, the previous week's search data is kept and the date at the top says how old it is.</li>
+    </ul>
+  </details>
+</div>
+<p class="ew-foot">Sources: Google Trends (UK search interest) and the UKHSA data dashboard (England). Built for planning; not clinical advice.</p>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+  (function () {
+    const SRC = {}, CALCS = {}, DRAWS = {}, ONDATA = [];
+    let state = 'loading';
+    window.dash = {
+      colors: ['var(--s1)', 'var(--s2)'],
+      calc: (id, o) => { CALCS[id] = o; },
+      data: (id) => (id in SRC ? { status: 'ok', data: SRC[id] } : { status: state, data: [] }),
+      onData: (fn) => { ONDATA.push(fn); fn(); },
+      draw: (name, fn) => {
+        if (fn) DRAWS[name] = fn;
+        const f = DRAWS[name]; if (!f) return;
+        document.querySelectorAll('[data-draw="' + name + '"]').forEach((el) => { try { f(el); } catch (e) { console.error(name, e); } });
+      }
+    };
+    const redraw = () => { ONDATA.forEach((f) => f()); Object.keys(DRAWS).forEach((n) => dash.draw(n)); };
+    window.__ewLoad = async function () {
+      try {
+        const [searches, flu, noro, upd] = await Promise.all([
+          d3.csv('data/google_trends_uk_weekly.csv'),
+          d3.csv('data/ukhsa_flu_england_weekly.csv'),
+          d3.csv('data/ukhsa_norovirus_england_weekly.csv'),
+          d3.json('data/updated.json').catch(() => null)
+        ]);
+        SRC.searches = searches; SRC.ukhsa_flu = flu; SRC.ukhsa_noro = noro;
+        for (const id of ['weekly', 'status', 'seasons', 'ukhsa_latest']) {
+          SRC[id] = CALCS[id].fn(...CALCS[id].inputs.map((i) => SRC[i]));
+        }
+        state = 'ok';
+        showFreshness(upd);
+      } catch (e) {
+        console.error(e); state = 'error';
+        const f = document.getElementById('freshness'); if (f) f.textContent = 'The data could not be loaded. Try refreshing the page.';
+      }
+      redraw();
+    };
+    function showFreshness(upd) {
+      const f = document.getElementById('freshness'); if (!f || !upd) return;
+      const fmt = d3.utcFormat('%-d %b %Y');
+      const ago = (s) => (Date.now() - Date.parse(s)) / 864e5;
+      const parts = [];
+      let stale = false;
+      [['google_trends', 'Google searches'], ['ukhsa', 'UKHSA figures']].forEach(([k, label]) => {
+        const e = upd[k]; if (!e || !e.last_success) return;
+        parts.push(label + ' updated ' + fmt(new Date(e.last_success)));
+        if (ago(e.last_success) > 10) stale = true;
+      });
+      f.textContent = parts.join(' · ') + (stale ? '. One source has not refreshed for over 10 days, so treat its latest week with care.' : '.');
+      f.classList.toggle('stale', stale);
+    }
+    let t; window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redraw, 150); });
+  })();
+</script>
+<script>
+  window.EW = { RESP_AMBER: 2.5, RESP_RED: 3.5, STOM_AMBER: 2.0, STOM_RED: 3.0 };
+
+  dash.calc('weekly', {
+    inputs: ['searches'],
+    title: 'Weekly illness search signals',
+    description: 'Each search term divided by its usual summer level (June to August median), then averaged within each group.',
+    fn: (searches) => {
+      const resp = ['flu', 'flu_symptoms', 'cold_symptoms', 'sore_throat', 'cough'];
+      const stom = ['norovirus', 'sickness_bug'];
+      const summer = searches.filter((r) => { const m = +String(r.week_starting).slice(5, 7); return m >= 6 && m <= 8; });
+      const median = (k) => {
+        const a = summer.map((r) => +r[k]).sort((x, y) => x - y);
+        const h = Math.floor(a.length / 2);
+        return a.length % 2 ? a[h] : (a[h - 1] + a[h]) / 2;
+      };
+      const base = {};
+      [...resp, ...stom].forEach((k) => { base[k] = median(k); });
+      const avg = (r, keys) => keys.reduce((s, k) => s + (+r[k]) / base[k], 0) / keys.length;
+      return searches.map((r) => ({
+        week: r.week_starting,
+        resp: Math.round(avg(r, resp) * 100) / 100,
+        stomach: Math.round(avg(r, stom) * 100) / 100,
+        partial: String(r.partial_week) === '1'
+      }));
+    }
+  });
+
+  dash.calc('status', {
+    inputs: ['weekly'],
+    title: 'Latest signal levels',
+    description: 'Latest week of each signal, its level against the amber and red triggers, two weeks earlier and the same week a year before.',
+    fn: (weekly) => {
+      const t = window.EW;
+      const n = weekly.length - 1;
+      const r = weekly[n], two = weekly[n - 2], ly = weekly[n - 52];
+      const r1 = (v) => (v == null ? null : Math.round(v * 10) / 10);
+      const level = (v, amber, red) => (v >= red ? 'red' : v >= amber ? 'amber' : 'green');
+      const m = +String(r.week).slice(5, 7);
+      return [{
+        week: r.week,
+        partial: r.partial,
+        in_season: m >= 11 || m <= 3,
+        resp: r1(r.resp),
+        resp_level: level(r.resp, t.RESP_AMBER, t.RESP_RED),
+        resp_2wk_ago: r1(two && two.resp),
+        resp_last_year: r1(ly && ly.resp),
+        stomach: r1(r.stomach),
+        stomach_level: level(r.stomach, t.STOM_AMBER, t.STOM_RED),
+        stomach_2wk_ago: r1(two && two.stomach),
+        stomach_last_year: r1(ly && ly.stomach),
+        last_year_week: ly ? ly.week : null
+      }];
+    }
+  });
+
+  dash.calc('seasons', {
+    inputs: ['weekly', 'ukhsa_flu'],
+    title: 'Warning given in past winters',
+    description: 'For each winter (1 November to 31 March): first week at amber and red, and the week flu hospital admissions peaked.',
+    fn: (weekly, flu) => {
+      const t = window.EW;
+      const startYear = +String(weekly[0].week).slice(0, 4) + 1;
+      const endYear = +String(weekly[weekly.length - 1].week).slice(0, 4);
+      const inWinter = (d, y) => d >= y + '-11-01' && d <= (y + 1) + '-03-31';
+      const out = [];
+      for (let y = startYear; y <= endYear; y++) {
+        const w = weekly.filter((r) => inWinter(r.week, y));
+        const f = flu.filter((r) => inWinter(r.week_starting, y));
+        if (!w.length) continue;
+        const first = (key, lim) => { const hit = w.find((r) => r[key] >= lim); return hit ? hit.week : null; };
+        const amber = first('resp', t.RESP_AMBER);
+        let peak = null;
+        f.forEach((r) => { if (!peak || +r.flu_admissions_per_100k > +peak.flu_admissions_per_100k) peak = r; });
+        const done = w.length >= 20;
+        const weeks = amber && peak && done ? Math.round((Date.parse(peak.week_starting) - Date.parse(amber)) / 6048e5) : null;
+        out.push({
+          winter: y + '/' + String(y + 1).slice(2),
+          resp_amber: amber,
+          resp_red: first('resp', t.RESP_RED),
+          admissions_peak_week: done && peak ? peak.week_starting : null,
+          admissions_peak: done && peak ? +peak.flu_admissions_per_100k : null,
+          weeks_warning: weeks,
+          stomach_amber: first('stomach', t.STOM_AMBER),
+          in_progress: !done
+        });
+      }
+      return out;
+    }
+  });
+
+  dash.calc('ukhsa_latest', {
+    inputs: ['ukhsa_flu', 'ukhsa_noro'],
+    title: 'Latest UKHSA figures',
+    description: 'Latest week of flu admissions, flu test positivity and norovirus lab reports for England, with comparisons.',
+    fn: (flu, noro) => {
+      const f = flu[flu.length - 1], fly = flu[flu.length - 53];
+      const nr = noro[noro.length - 1];
+      return [{
+        flu_week: f.week_starting,
+        flu_admissions: +f.flu_admissions_per_100k,
+        flu_admissions_last_year: fly ? +fly.flu_admissions_per_100k : null,
+        flu_positivity: +f.flu_test_positivity_pct,
+        noro_week: nr.week_starting,
+        noro_reports: +nr.norovirus_lab_reports,
+        noro_five_season_avg: +nr.five_season_average
+      }];
+    }
+  });
+
+  (function () {
+    const fmtDate = d3.utcFormat('%-d %b %Y');
+    const fmtShort = d3.utcFormat('%-d %b');
+    const parse = d3.utcParse('%Y-%m-%d');
+    const day = (s) => (s ? fmtDate(parse(String(s).slice(0, 10))) : '—');
+    const one = (v) => (v == null || isNaN(v) ? '—' : d3.format('.1f')(v));
+    const two = (v) => (v == null || isNaN(v) ? '—' : d3.format('.2f')(v));
+    const LEVEL = { green: 'Green: normal', amber: 'Amber: get ready', red: 'Red: act now' };
+    const stRow = () => { const s = dash.data('status'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null; };
+    const ukRow = () => { const s = dash.data('ukhsa_latest'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0] : null; };
+
+    // Show the sentences that match the current levels
+    dash.onData(() => {
+      const r = stRow();
+      document.querySelectorAll('[data-show]').forEach((el) => {
+        const k = el.getAttribute('data-show');
+        let show = false;
+        if (r) {
+          if (k.startsWith('resp-')) show = k === 'resp-' + r.resp_level;
+          else if (k.startsWith('stom-')) show = k === 'stom-' + r.stomach_level;
+          else if (k === 'offseason') show = !r.in_season;
+        }
+        el.hidden = !show;
+      });
+    });
+
+    const text = (field, f) => (el) => { const r = stRow(); el.textContent = r ? f(r[field]) : '—'; };
+    dash.draw('latest-week', (el) => { const r = stRow(); el.textContent = r ? day(r.week) + (r.partial ? ' (week so far)' : '') : '—'; });
+    dash.draw('resp-val', text('resp', one));
+    dash.draw('stom-val', text('stomach', one));
+    dash.draw('resp-2wk', text('resp_2wk_ago', one));
+    dash.draw('resp-ly', text('resp_last_year', one));
+    dash.draw('stom-2wk', text('stomach_2wk_ago', one));
+    dash.draw('stom-ly', text('stomach_last_year', one));
+    const pill = (field) => (el) => {
+      const s = dash.data('status');
+      if (s.status === 'loading') return;
+      el.classList.remove('dash-skeleton', 'green', 'amber', 'red');
+      const r = stRow();
+      if (!r) { el.textContent = s.status === 'error' ? 'Could not load' : '—'; return; }
+      el.classList.add(r[field]);
+      el.textContent = LEVEL[r[field]];
+    };
+    dash.draw('resp-pill', pill('resp_level'));
+    dash.draw('stom-pill', pill('stomach_level'));
+    dash.draw('const', (el) => { el.textContent = one(window.EW[el.getAttribute('data-k')]); });
+
+    const uk = (field, f) => (el) => { const r = ukRow(); el.textContent = r ? f(r[field]) : '—'; };
+    dash.draw('uk-flu-week', uk('flu_week', (v) => fmtShort(parse(v))));
+    dash.draw('uk-noro-week', uk('noro_week', (v) => fmtShort(parse(v))));
+    dash.draw('uk-adm', uk('flu_admissions', two));
+    dash.draw('uk-adm-ly', uk('flu_admissions_last_year', two));
+    dash.draw('uk-pos', uk('flu_positivity', two));
+    dash.draw('uk-noro', uk('noro_reports', (v) => d3.format(',')(v)));
+    dash.draw('uk-noro-avg', uk('noro_five_season_avg', (v) => d3.format(',.1f')(v)));
+
+    // ---- Winter comparison charts ----
+    const MONTHS = ['Sep', 'Oct', 'Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr'];
+    function winters(rows, key) {
+      const map = new Map();
+      rows.forEach((r) => {
+        const d = parse(String(r.week).slice(0, 10));
+        const m = d.getUTCMonth();
+        if (m >= 4 && m <= 7) return; // May to August
+        const y = m >= 8 ? d.getUTCFullYear() : d.getUTCFullYear() - 1;
+        const start = Date.UTC(y, 8, 1);
+        const wk = Math.floor((d - start) / 6048e5);
+        if (!map.has(y)) map.set(y, []);
+        map.get(y).push({ wk, v: +r[key], week: r.week, partial: r.partial });
+      });
+      return [...map.entries()].sort((a, b) => a[0] - b[0]).map(([y, pts]) => ({ y, name: y + '/' + String(y + 1).slice(2), pts }));
+    }
+    function styleFor(i, n) {
+      if (i === n - 1) return { color: dash.colors[0], width: 3, op: 1 };
+      if (i === n - 2) return { color: dash.colors[1], width: 1.75, op: 0.9 };
+      return { color: 'var(--cds-chart-muted)', width: 1.25, op: 0.8 };
+    }
+    function legend(key) {
+      return (el) => {
+        const s = dash.data('weekly');
+        el.replaceChildren();
+        if (s.status !== 'ok') return;
+        const ws = winters(s.data, key);
+        ws.slice().reverse().forEach((w, ri) => {
+          const i = ws.length - 1 - ri;
+          const st = styleFor(i, ws.length);
+          const sp = document.createElement('span');
+          const sw = document.createElement('i');
+          sw.style.background = st.color;
+          sw.style.height = st.width + 'px';
+          sp.append(sw, document.createTextNode(w.name + (i === ws.length - 1 ? ' (this winter)' : '')));
+          el.append(sp);
+        });
+      };
+    }
+    dash.draw('legend-resp', legend('resp'));
+    dash.draw('legend-stom', legend('stomach'));
+
+    function seasonChart(key, amberK, redK) {
+      return (el) => {
+        const s = dash.data('weekly');
+        if (s.status === 'loading') return;
+        el.classList.remove('dash-skeleton');
+        el.replaceChildren();
+        if (s.status !== 'ok') { const p = document.createElement('p'); p.className = 'ew-fail'; p.textContent = s.status === 'error' ? 'This chart could not load its data.' : '—'; el.append(p); return; }
+        const ws = winters(s.data, key);
+        const W = Math.max(280, el.clientWidth), H = 300;
+        const m = { t: 12, r: 46, b: 28, l: 34 };
+        const maxV = d3.max(ws, (w) => d3.max(w.pts, (p) => p.v));
+        const x = d3.scaleLinear().domain([0, 34]).range([m.l, W - m.r]);
+        const y = d3.scaleLinear().domain([0, Math.max(maxV, window.EW[redK]) * 1.05]).nice().range([H - m.b, m.t]);
+        const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+          .attr('aria-label', (key === 'resp' ? 'Flu and cold' : 'Stomach bug') + ' search signal by week of winter, this winter against past winters');
+        svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat((d) => d + '×'))
+          .call((g) => g.select('.domain').remove());
+        const monthStarts = MONTHS.map((mn, i) => ({ mn, wk: Math.floor((Date.UTC(2001, 8 + i, 1) - Date.UTC(2001, 8, 1)) / 6048e5) }));
+        const xa = svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+          .call(d3.axisBottom(x).tickValues(monthStarts.map((d) => d.wk)).tickFormat((d, i) => monthStarts[i].mn).tickSize(4));
+        xa.selectAll('.tick text').attr('text-anchor', 'start').attr('dx', 2);
+        [[amberK, 'Amber', 'var(--color-warn)'], [redK, 'Red', 'var(--color-bad)']].forEach(([k, lab, c]) => {
+          const v = window.EW[k];
+          svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(v)).attr('y2', y(v))
+            .style('stroke', c).attr('stroke-dasharray', '5 4').attr('stroke-width', 1.25).attr('fill', 'none');
+          svg.append('text').attr('class', 'lbl').attr('x', W - m.r + 4).attr('y', y(v) + 4).text(lab).style('fill', c);
+        });
+        const line = d3.line().x((p) => x(p.wk)).y((p) => y(p.v));
+        ws.forEach((w, i) => {
+          const st = styleFor(i, ws.length);
+          svg.append('path').datum(w.pts).attr('d', line).attr('fill', 'none')
+            .style('stroke', st.color).attr('stroke-width', st.width).attr('opacity', st.op).attr('stroke-linejoin', 'round');
+        });
+        const cur = ws[ws.length - 1];
+        const last = cur.pts[cur.pts.length - 1];
+        svg.append('circle').attr('cx', x(last.wk)).attr('cy', y(last.v)).attr('r', 4.5).style('fill', dash.colors[0]).style('stroke', 'var(--color-bg)').attr('stroke-width', 2);
+        // tooltip
+        const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('opacity', 0);
+        const tip = document.createElement('div'); tip.className = 'ew-tip'; tip.hidden = true; el.append(tip);
+        const move = (ev) => {
+          const [px] = d3.pointer(ev, svg.node());
+          const wk = Math.max(0, Math.min(34, Math.round(x.invert(px))));
+          guide.attr('x1', x(wk)).attr('x2', x(wk)).attr('opacity', 1);
+          tip.replaceChildren();
+          const head = document.createElement('b');
+          const dd = new Date(Date.UTC(2001, 8, 1) + wk * 6048e5);
+          head.textContent = 'Week starting about ' + d3.utcFormat('%-d %b')(dd);
+          tip.append(head);
+          ws.slice().reverse().forEach((w) => {
+            const p = w.pts.find((q) => q.wk === wk);
+            if (!p) return;
+            const i = ws.indexOf(w);
+            const row = document.createElement('div');
+            const sw = document.createElement('span'); sw.className = 'sw'; sw.style.background = styleFor(i, ws.length).color;
+            row.append(sw, document.createTextNode(w.name + ': ' + one(p.v) + '×' + (p.partial ? ' (so far)' : '')));
+            tip.append(row);
+          });
+          tip.hidden = false;
+          const tw = tip.offsetWidth;
+          let left = x(wk) + 12; if (left + tw > W) left = x(wk) - tw - 12;
+          tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.t + 'px';
+        };
+        svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+          .attr('fill', 'transparent').style('cursor', 'crosshair')
+          .on('pointermove', move).on('pointerdown', move)
+          .on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+      };
+    }
+    dash.draw('chart-resp', seasonChart('resp', 'RESP_AMBER', 'RESP_RED'));
+    dash.draw('chart-stom', seasonChart('stomach', 'STOM_AMBER', 'STOM_RED'));
+
+    // ---- Searches vs hospital admissions ----
+    dash.draw('chart-hosp', (el) => {
+      const s = dash.data('weekly'), f = dash.data('ukhsa_flu');
+      if (s.status === 'loading' || f.status === 'loading') return;
+      el.classList.remove('dash-skeleton');
+      el.replaceChildren();
+      if (s.status !== 'ok' || f.status !== 'ok') { const p = document.createElement('p'); p.className = 'ew-fail'; p.textContent = 'This chart could not load its data.'; el.append(p); return; }
+      const A = s.data.map((r) => ({ d: parse(r.week), v: +r.resp }));
+      const B = f.data.map((r) => ({ d: parse(r.week_starting), v: +r.flu_admissions_per_100k }));
+      const W = Math.max(280, el.clientWidth), H = 360, m = { t: 10, r: 14, b: 28, l: 40 }, gap = 30;
+      const ph = (H - m.t - m.b - gap) / 2;
+      const x = d3.scaleUtc().domain(d3.extent([...A, ...B], (p) => p.d)).range([m.l, W - m.r]);
+      const y1 = d3.scaleLinear().domain([0, d3.max(A, (p) => p.v)]).nice().range([m.t + ph, m.t]);
+      const y2 = d3.scaleLinear().domain([0, d3.max(B, (p) => p.v)]).nice().range([H - m.b, H - m.b - ph]);
+      const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+        .attr('aria-label', 'Flu and cold search signal above flu hospital admissions per 100,000, weekly over five years');
+      const ticks = Math.max(2, Math.floor((W - m.l - m.r) / 90));
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y1).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat((d) => d + '×')).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y2).ticks(4).tickSize(-(W - m.l - m.r))).call((g) => g.select('.domain').remove());
+      svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(W > 760 ? d3.utcMonth.every(6) : d3.utcYear.every(1)).tickFormat(W > 760 ? d3.utcFormat('%b %Y') : d3.utcFormat('%Y')).tickSize(4));
+      svg.append('text').attr('class', 'lbl').attr('x', m.l + 6).attr('y', m.t + 12).text('Search signal');
+      svg.append('text').attr('class', 'lbl').attr('x', m.l + 6).attr('y', H - m.b - ph + 12).text('Flu admissions per 100k');
+      svg.append('path').datum(A).attr('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.75)
+        .attr('d', d3.line().x((p) => x(p.d)).y((p) => y1(p.v)));
+      svg.append('path').datum(B).style('fill', dash.colors[1]).attr('opacity', 0.25)
+        .attr('d', d3.area().x((p) => x(p.d)).y0(y2(0)).y1((p) => y2(p.v)));
+      svg.append('path').datum(B).attr('fill', 'none').style('stroke', dash.colors[1]).attr('stroke-width', 1.5)
+        .attr('d', d3.line().x((p) => x(p.d)).y((p) => y2(p.v)));
+      const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('opacity', 0);
+      const tip = document.createElement('div'); tip.className = 'ew-tip'; tip.hidden = true; el.append(tip);
+      const bis = d3.bisector((p) => p.d).center;
+      const move = (ev) => {
+        const [px] = d3.pointer(ev, svg.node());
+        const d = x.invert(px);
+        const a = A[bis(A, d)], b = B[bis(B, d)];
+        guide.attr('x1', x(a.d)).attr('x2', x(a.d)).attr('opacity', 1);
+        tip.replaceChildren();
+        const h = document.createElement('b'); h.textContent = 'Week of ' + fmtDate(a.d);
+        const r1 = document.createElement('div'); r1.textContent = 'Search signal: ' + one(a.v) + '×';
+        const r2 = document.createElement('div'); r2.textContent = 'Flu admissions: ' + two(b.v) + ' per 100k';
+        tip.append(h, r1, r2);
+        tip.hidden = false;
+        const tw = tip.offsetWidth;
+        let left = x(a.d) + 12; if (left + tw > W) left = x(a.d) - tw - 12;
+        tip.style.left = Math.max(0, left) + 'px'; tip.style.top = (m.t + ph - 20) + 'px';
+      };
+      svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+        .attr('fill', 'transparent').style('cursor', 'crosshair')
+        .on('pointermove', move).on('pointerdown', move)
+        .on('pointerleave', () => { tip.hidden = true; guide.attr('opacity', 0); });
+    });
+
+    // ---- Track record table ----
+    dash.draw('seasons-body', (el) => {
+      const s = dash.data('seasons');
+      el.replaceChildren();
+      if (s.status !== 'ok') {
+        if (s.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.colSpan = 7; td.className = 'ew-fail'; td.textContent = 'This table could not load its data.'; tr.append(td); el.append(tr); }
+        return;
+      }
+      s.data.forEach((r) => {
+        const tr = document.createElement('tr');
+        tr.setAttribute('data-key', r.winter);
+        const cells = [
+          [r.winter + (r.in_progress ? ' (in progress)' : ''), ''],
+          [r.resp_amber ? day(r.resp_amber) : 'Not reached', ''],
+          [r.resp_red ? day(r.resp_red) : 'Not reached', ''],
+          [r.admissions_peak_week ? day(r.admissions_peak_week) : (r.in_progress ? 'Not yet' : '—'), ''],
+          [r.admissions_peak == null ? '—' : two(r.admissions_peak), 'num'],
+          [r.weeks_warning == null ? '—' : String(r.weeks_warning), 'num'],
+          [r.stomach_amber ? day(r.stomach_amber) : 'Not reached', '']
+        ];
+        cells.forEach(([t, c]) => { const td = document.createElement('td'); td.textContent = t; if (c) td.className = c; tr.append(td); });
+        el.append(tr);
+      });
+    });
+
+    // ---- Savings calculator (reader's own inputs) ----
+    const val = (id) => { const e = document.getElementById(id); const v = e ? parseFloat(e.value) : NaN; return isNaN(v) ? 0 : v; };
+    const gbp = (v) => (v < 0 ? '−£' : '£') + d3.format(',.0f')(Math.abs(v));
+    dash.draw('calc', (el) => {
+      const closures = val('c-closures'), days = val('c-days'), beds = val('c-beds'), bedday = val('c-bedday');
+      const avoidPct = Math.min(100, Math.max(0, val('c-avoid'))) / 100, reactive = val('c-reactive');
+      const planned = val('c-weeks') * val('c-weekcost');
+      const avoided = closures * avoidPct;
+      const beddays = avoided * days * beds;
+      const bedvalue = beddays * bedday;
+      const reactiveSaved = avoided * reactive;
+      const net = bedvalue + reactiveSaved - planned;
+      const perClosure = days * beds * bedday + reactive;
+      const out = {
+        avoided: d3.format(',.1f')(avoided),
+        beddays: d3.format(',.0f')(beddays),
+        bedvalue: gbp(bedvalue),
+        reactive: gbp(reactiveSaved),
+        planned: gbp(-planned),
+        net: gbp(net),
+        breakeven: perClosure > 0 ? d3.format(',.1f')(planned / perClosure) : '—'
+      };
+      el.textContent = out[el.getAttribute('data-k')] ?? '—';
+    });
+    document.querySelectorAll('#calc-form input').forEach((inp) => inp.addEventListener('input', () => dash.draw('calc')));
+    document.querySelectorAll('#calc-form').forEach((f) => f.addEventListener('submit', (e) => e.preventDefault()));
+  })();
+
+  window.__ewLoad();
+</script>
+</body>
+</html>
