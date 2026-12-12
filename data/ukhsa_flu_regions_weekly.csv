@@ -1,5 +1,4 @@
 week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
-2021-11-29,East Midlands,0.21,0.91
 2021-12-06,East Midlands,0.11,0.26
 2021-12-13,East Midlands,0.0,0.0
 2021-12-20,East Midlands,0.53,0.0
@@ -204,10 +203,10 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2025-10-13,East Midlands,3.99,2.94
 2025-10-20,East Midlands,3.38,3.45
 2025-10-27,East Midlands,3.99,10.08
-2025-11-03,East Midlands,4.81,10.14
-2025-11-10,East Midlands,4.81,12.0
-2025-11-17,East Midlands,4.3,10.0
-2025-11-24,East Midlands,4.51,17.21
+2025-11-03,East Midlands,4.81,10.34
+2025-11-10,East Midlands,4.81,10.3
+2025-11-17,East Midlands,4.3,9.42
+2025-11-24,East Midlands,4.51,15.94
 2025-12-01,East Midlands,7.48,18.56
 2025-12-08,East Midlands,4.92,15.91
 2025-12-15,East Midlands,5.43,13.27
@@ -259,8 +258,8 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-11-02,East Midlands,3.62,13.3
 2026-11-09,East Midlands,5.04,17.6
 2026-11-16,East Midlands,10.62,22.68
-2026-11-23,East Midlands,15.46,23.42
-2021-11-29,East of England,0.04,0.55
+2026-11-23,East Midlands,15.46,23.45
+2026-11-30,East Midlands,18.59,23.81
 2021-12-06,East of England,0.11,2.53
 2021-12-13,East of England,0.12,1.79
 2021-12-20,East of England,0.29,0.0
@@ -520,8 +519,8 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-11-02,East of England,3.95,6.67
 2026-11-09,East of England,5.26,13.72
 2026-11-16,East of England,8.7,14.77
-2026-11-23,East of England,12.84,27.5
-2021-11-29,London,0.31,2.43
+2026-11-23,East of England,13.42,27.97
+2026-11-30,East of England,14.02,27.66
 2021-12-06,London,0.25,7.37
 2021-12-13,London,0.41,6.01
 2021-12-20,London,0.31,3.81
@@ -727,7 +726,7 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2025-10-20,London,2.67,0.0
 2025-10-27,London,4.89,9.09
 2025-11-03,London,4.04,7.69
-2025-11-10,London,4.07,12.5
+2025-11-10,London,4.07,13.04
 2025-11-17,London,6.82,0.0
 2025-11-24,London,12.14,30.77
 2025-12-01,London,11.9,0.0
@@ -769,20 +768,20 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-08-10,London,1.29,9.09
 2026-08-17,London,0.86,0.0
 2026-08-24,London,1.43,0.0
-2026-08-31,London,1.16,0.0
+2026-08-31,London,1.12,0.0
 2026-09-07,London,1.3,11.11
-2026-09-14,London,1.16,14.29
-2026-09-21,London,1.49,25.0
-2026-09-28,London,1.55,0.0
-2026-10-05,London,1.86,0.0
-2026-10-12,London,2.84,13.33
+2026-09-14,London,1.21,14.29
+2026-09-21,London,1.4,25.0
+2026-09-28,London,1.49,0.0
+2026-10-05,London,1.93,0.0
+2026-10-12,London,2.81,13.33
 2026-10-19,London,2.64,21.43
-2026-10-26,London,3.35,8.33
-2026-11-02,London,4.19,14.29
-2026-11-09,London,4.71,0.0
-2026-11-16,London,7.77,30.0
-2026-11-23,London,9.15,33.33
-2021-11-29,North East,0.21,0.73
+2026-10-26,London,3.75,8.33
+2026-11-02,London,4.54,14.29
+2026-11-09,London,5.02,0.0
+2026-11-16,London,8.57,30.0
+2026-11-23,London,11.63,33.33
+2026-11-30,London,11.3,41.67
 2021-12-06,North East,0.21,1.08
 2021-12-13,North East,0.63,3.35
 2021-12-20,North East,0.0,2.14
@@ -989,9 +988,9 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2025-10-27,North East,3.58,7.36
 2025-11-03,North East,4.4,8.39
 2025-11-10,North East,5.11,8.87
-2025-11-17,North East,6.54,11.81
-2025-11-24,North East,10.33,15.06
-2025-12-01,North East,17.69,23.48
+2025-11-17,North East,6.54,11.83
+2025-11-24,North East,10.33,14.88
+2025-12-01,North East,17.69,23.32
 2025-12-08,North East,15.54,20.9
 2025-12-15,North East,10.74,13.82
 2025-12-22,North East,7.77,11.49
@@ -1034,16 +1033,16 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-09-07,North East,1.13,4.04
 2026-09-14,North East,1.27,3.16
 2026-09-21,North East,1.33,3.25
-2026-09-28,North East,1.48,6.75
-2026-10-05,North East,2.47,6.35
-2026-10-12,North East,3.21,4.3
-2026-10-19,North East,2.88,3.27
-2026-10-26,North East,3.51,6.52
-2026-11-02,North East,3.51,4.22
-2026-11-09,North East,4.8,5.64
-2026-11-16,North East,5.95,9.09
-2026-11-23,North East,11.73,15.62
-2021-11-29,North West,0.24,0.46
+2026-09-28,North East,1.46,6.75
+2026-10-05,North East,2.57,6.35
+2026-10-12,North East,3.27,4.3
+2026-10-19,North East,2.82,3.27
+2026-10-26,North East,3.37,6.52
+2026-11-02,North East,3.34,4.22
+2026-11-09,North East,5.15,5.64
+2026-11-16,North East,5.88,9.09
+2026-11-23,North East,11.79,16.04
+2026-11-30,North East,12.39,17.57
 2021-12-06,North West,0.24,0.81
 2021-12-13,North West,0.15,1.01
 2021-12-20,North West,0.46,0.97
@@ -1303,8 +1302,8 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-11-02,North West,5.5,11.04
 2026-11-09,North West,6.15,9.06
 2026-11-16,North West,11.8,13.36
-2026-11-23,North West,16.16,25.61
-2021-11-29,South East,0.09,0.84
+2026-11-23,North West,17.63,23.91
+2026-11-30,North West,22.74,26.26
 2021-12-06,South East,0.09,0.5
 2021-12-13,South East,0.12,0.99
 2021-12-20,South East,0.12,0.61
@@ -1564,8 +1563,8 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-11-02,South East,2.96,7.45
 2026-11-09,South East,4.58,11.76
 2026-11-16,South East,11.46,25.71
-2026-11-23,South East,15.3,37.63
-2021-11-29,South West,1.26,1.64
+2026-11-23,South East,12.0,37.43
+2026-11-30,South East,14.44,31.68
 2021-12-06,South West,0.5,0.54
 2021-12-13,South West,0.56,0.54
 2021-12-20,South West,0.53,0.38
@@ -1771,9 +1770,9 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2025-10-20,South West,0.92,7.23
 2025-10-27,South West,2.04,9.02
 2025-11-03,South West,1.84,5.58
-2025-11-10,South West,2.96,7.25
-2025-11-17,South West,4.5,8.78
-2025-11-24,South West,7.15,15.11
+2025-11-10,South West,2.96,7.27
+2025-11-17,South West,4.5,8.79
+2025-11-24,South West,7.15,15.17
 2025-12-01,South West,11.24,17.42
 2025-12-08,South West,13.7,18.76
 2025-12-15,South West,13.7,15.62
@@ -1817,16 +1816,16 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-09-07,South West,,3.1
 2026-09-14,South West,0.27,5.52
 2026-09-21,South West,0.54,8.16
-2026-09-28,South West,2.42,6.41
-2026-10-05,South West,1.99,5.31
-2026-10-12,South West,1.95,6.0
-2026-10-19,South West,2.09,7.35
+2026-09-28,South West,2.48,6.41
+2026-10-05,South West,2.05,5.31
+2026-10-12,South West,1.99,6.0
+2026-10-19,South West,2.15,7.35
 2026-10-26,South West,2.71,6.96
 2026-11-02,South West,2.39,6.29
-2026-11-09,South West,3.76,10.68
-2026-11-16,South West,5.51,13.96
-2026-11-23,South West,8.09,17.62
-2021-11-29,West Midlands,0.0,0.51
+2026-11-09,South West,3.78,10.68
+2026-11-16,South West,5.6,13.96
+2026-11-23,South West,8.26,17.84
+2026-11-30,South West,9.11,55.56
 2021-12-06,West Midlands,,0.65
 2021-12-13,West Midlands,,0.22
 2021-12-20,West Midlands,,0.32
@@ -2084,10 +2083,10 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-10-19,West Midlands,3.19,4.29
 2026-10-26,West Midlands,3.65,3.79
 2026-11-02,West Midlands,4.32,6.33
-2026-11-09,West Midlands,6.69,13.42
-2026-11-16,West Midlands,13.27,20.4
-2026-11-23,West Midlands,17.95,21.49
-2021-11-29,Yorkshire and Humber,,0.98
+2026-11-09,West Midlands,6.18,13.42
+2026-11-16,West Midlands,12.26,20.4
+2026-11-23,West Midlands,16.11,21.08
+2026-11-30,West Midlands,17.57,21.45
 2021-12-06,Yorkshire and Humber,,1.47
 2021-12-13,Yorkshire and Humber,,0.91
 2021-12-20,Yorkshire and Humber,,1.53
@@ -2346,5 +2345,6 @@ week_starting,region,flu_admissions_per_100k,flu_test_positivity_pct
 2026-10-26,Yorkshire and Humber,3.25,6.67
 2026-11-02,Yorkshire and Humber,3.69,5.71
 2026-11-09,Yorkshire and Humber,4.54,12.2
-2026-11-16,Yorkshire and Humber,7.52,11.9
-2026-11-23,Yorkshire and Humber,10.98,4.17
+2026-11-16,Yorkshire and Humber,7.57,11.9
+2026-11-23,Yorkshire and Humber,11.58,12.12
+2026-11-30,Yorkshire and Humber,14.97,9.52
